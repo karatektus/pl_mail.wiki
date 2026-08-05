@@ -1,1 +1,98 @@
-Welcome to the pl_mail wiki!
+# plMail documentation
+
+The handbook. [README](https://github.com/karatektus/pl_mail/blob/main/README.md) says what plMail is and gets you to a running
+instance; this covers everything after that — every feature and how to use it, how to
+install it on whatever you have, how to register the Google and Microsoft applications
+it talks to, and how the parts work underneath.
+
+Mirrored to the [GitHub wiki](https://github.com/karatektus/pl_mail/wiki), which is
+generated from these files. Edit them here; browser edits to the wiki are overwritten by
+the next mirror.
+
+| If you want to | Start at |
+|---|---|
+| Use a feature | [Using plMail](#using-plmail) |
+| Install or run it | [Installing and running](#installing-and-running) |
+| Connect Gmail, Outlook or a CalDAV server | [Providers](#providers) |
+| Understand or extend the internals | [How it works](#how-it-works) |
+
+---
+
+## Using plMail
+
+One page per area. Each ends with links into [How it works](#how-it-works) for the
+mechanism behind it.
+
+| Page | What it covers |
+|---|---|
+| [Mail](Features-Mail) | Reading, threads, labels, search and its operators, snooze, attachments, composing, drafts, undo send |
+| [Accounts and aliases](Features-Accounts) | Adding Gmail, Outlook and IMAP accounts, sending aliases, per-account settings |
+| [Filters](Features-Filters) | Condition trees, actions, the plain-English restatement, applying a rule to mail that already arrived |
+| [Calendar](Features-Calendar) | The four views and the time grid, creating and editing events, recurrence, editing one occurrence, the docked pane |
+| [Invitations and events from mail](Features-Calendar-Invitations) | RSVP, events extracted from invitations and from ordinary prose, proposals, Happening Soon |
+| [Reminders](Features-Calendar-Alerts) | Setting alerts, how they are delivered, what a fresh install needs before they arrive |
+| [Connected calendars](Features-Calendar-Sync) | Subscribing to Google, Microsoft and CalDAV calendars, two-way sync, ICS import, export and feed subscriptions, duplicate meetings |
+| [Sharing and booking](Features-Calendar-Sharing) | Share links and what each reveals, appointment pages, how a booking arrives |
+| [Files and integrations](Features-Integrations) | Attaching from and saving to Drive, Photos, OneDrive, Dropbox, Nextcloud and Immich |
+| [Security](Features-Security) | Two-factor authentication, recovery codes, remembered devices, app passwords, sessions |
+| [Other clients](Features-Clients) | Connecting a JMAP client, per-app passwords, the PWA and browser notifications |
+| [Appearance](Features-Appearance) | Themes, custom colours and background, import and export, language |
+| [Administration](Features-Admin) | Users and roles, enabling integrations, monitoring, queues and the version chip |
+
+## Installing and running
+
+| Page | What it covers |
+|---|---|
+| [Docker Compose](Install-Docker) | The supported path, start to finish |
+| [Platform notes](Install-Platforms) | Linux, Windows via WSL2, macOS, and NAS boxes |
+| [Behind a reverse proxy](Install-Reverse-Proxy) | TLS, `APP_PUBLIC_URL`, `TRUSTED_PROXIES`, and what breaks without them |
+| [Configuration reference](Install-Configuration) | Every environment variable, what it does and what happens if it is wrong |
+| [Backup and restore](Install-Backup-Restore) | What to back up, the encryption key, and restoring onto a new host |
+| [Upgrading](Install-Upgrading) | Migrations run on boot, what that means, and how to tell which build is running |
+| [Troubleshooting](Install-Troubleshooting) | Health checks, the queue, logs, and the failures that have actually happened |
+
+## Providers
+
+Each page names the exact console, the exact checkboxes and the exact redirect URIs.
+
+| Page | What it covers |
+|---|---|
+| [Google](Providers-Google) | Cloud project, OAuth client, scopes for mail and calendar, Pub/Sub for Gmail push, calendar watch channels and domain verification |
+| [Microsoft](Providers-Microsoft) | Azure app registration, redirect URIs, delegated permissions, tenant choice, Graph subscriptions |
+| [IMAP and SMTP](Providers-Imap-Smtp) | Plain mailboxes, IDLE, and the settings servers disagree about |
+| [CalDAV](Providers-Caldav) | Discovery, app passwords, and the servers that have been tested |
+| [ICS feeds](Providers-Ics-Feeds) | Subscribing to a published calendar by URL, and why some addresses are refused |
+
+## How it works
+
+Deeper than [CONTRIBUTING](https://github.com/karatektus/pl_mail/blob/main/CONTRIBUTING.md)'s notes, and aimed at somebody auditing
+or extending plMail rather than running it.
+
+| Page | What it covers |
+|---|---|
+| [Architecture](Internals-Architecture) | The layers, what lives where, and the rules that keep it that way |
+| [Mail ingest](Internals-Mail-Ingest) | The pipeline from provider to database, threading, categorisation |
+| [The calendar model](Internals-Calendar-Model) | JSCalendar in jsonb, projected columns, occurrences, recurrence and overrides |
+| [The sync engine](Internals-Calendar-Sync-Engine) | The driver contract every provider implements, push channels, deduplication |
+| [Event extraction](Internals-Event-Extraction) | How an invitation and how a sentence become a calendar entry |
+| [JMAP](Internals-Jmap) | What is implemented, what is deliberately not, and the id spaces |
+| [Security model](Internals-Security-Model) | Encryption at rest, the secrets file, tokens, and what a public link can reach |
+
+Client authors should also read
+[Client development](Client-Development), which is the protocol-level reference.
+
+---
+
+## Conventions in these pages
+
+- **Commands** are given as you would run them against a Compose deployment:
+  `docker compose exec php php bin/console <command>`. Drop the prefix if you run plMail
+  directly.
+- **Settings paths** are written as `Settings → Calendar → Connected calendars`.
+- **A "things that bite" section** at the end of a page collects the traps — the failure
+  whose cause is not obvious from the symptom. They are there because they happened.
+
+
+---
+
+*This page is generated from [`docs/README.md`](https://github.com/karatektus/pl_mail/blob/main/docs/README.md). Edit it there — changes made here are overwritten on the next push to `main`.*

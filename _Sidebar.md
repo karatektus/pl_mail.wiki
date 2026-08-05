@@ -1,0 +1,46 @@
+### plMail
+
+
+**Using plMail**
+
+- [Mail](Features-Mail)
+- [Accounts and aliases](Features-Accounts)
+- [Filters](Features-Filters)
+- [Calendar](Features-Calendar)
+- [Invitations and events from mail](Features-Calendar-Invitations)
+- [Reminders](Features-Calendar-Alerts)
+- [Connected calendars](Features-Calendar-Sync)
+- [Sharing and booking](Features-Calendar-Sharing)
+- [Files and integrations](Features-Integrations)
+- [Security](Features-Security)
+- [Other clients](Features-Clients)
+- [Appearance](Features-Appearance)
+- [Administration](Features-Admin)
+
+**Installing and running**
+
+- [Docker Compose](Install-Docker)
+- [Platform notes](Install-Platforms)
+- [Behind a reverse proxy](Install-Reverse-Proxy)
+- [Configuration reference](Install-Configuration)
+- [Backup and restore](Install-Backup-Restore)
+- [Upgrading](Install-Upgrading)
+- [Troubleshooting](Install-Troubleshooting)
+
+**Providers**
+
+- [Google](Providers-Google)
+- [Microsoft](Providers-Microsoft)
+- [IMAP and SMTP](Providers-Imap-Smtp)
+- [CalDAV](Providers-Caldav)
+- [ICS feeds](Providers-Ics-Feeds)
+
+**How it works**
+
+- [Architecture](Internals-Architecture)
+- [Mail ingest](Internals-Mail-Ingest)
+- [The calendar model](Internals-Calendar-Model)
+- [The sync engine](Internals-Calendar-Sync-Engine)
+- [Event extraction](Internals-Event-Extraction)
+- [JMAP](Internals-Jmap)
+- [Security model](Internals-Security-Model)
