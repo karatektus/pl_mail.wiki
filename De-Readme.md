@@ -1,0 +1,101 @@
+<!-- translated-from: README.md sha1:09db3ee4cac9d287547887f24392f28a6899342e -->
+
+# plMail-Dokumentation
+
+Das Handbuch. Die [README](https://github.com/karatektus/pl_mail/blob/main/README.md) sagt, was plMail ist, und bringt dich zu einer
+laufenden Instanz; hier steht alles, was danach kommt — jede Funktion und ihre Bedienung, die
+Installation auf dem, was du zur Verfügung hast, die Registrierung der Google- und
+Microsoft-Anwendungen, mit denen plMail spricht, und wie die Teile darunter arbeiten.
+
+Gespiegelt ins [GitHub-Wiki](https://github.com/karatektus/pl_mail/wiki), das aus diesen
+Dateien erzeugt wird. Bearbeite sie hier; im Wiki-Browser vorgenommene Änderungen überschreibt
+die nächste Spiegelung.
+
+| Wenn du … willst | Fang an bei |
+|---|---|
+| eine Funktion benutzen | [plMail verwenden](#plmail-verwenden) |
+| es installieren oder betreiben | [Installieren und betreiben](#installieren-und-betreiben) |
+| Gmail, Outlook oder einen CalDAV-Server anbinden | [Anbieter](#anbieter) |
+| die Interna verstehen oder erweitern | [Wie es funktioniert](#wie-es-funktioniert) |
+
+---
+
+## plMail verwenden
+
+Eine Seite pro Bereich. Jede endet mit Verweisen nach [Wie es funktioniert](#wie-es-funktioniert),
+wo der Mechanismus dahinter steht.
+
+| Seite | Worum es geht |
+|---|---|
+| [Mail](De-Features-Mail) | Lesen, Konversationen, Labels, Suche und ihre Operatoren, Zurückstellen, Anhänge, Verfassen, Entwürfe, Senden rückgängig machen |
+| [Konten und Aliase](De-Features-Accounts) | Gmail-, Outlook- und IMAP-Konten hinzufügen, Absendeadressen, Einstellungen pro Konto |
+| [Filter](De-Features-Filters) | Bedingungsbäume, Aktionen, die Rückübersetzung in einen Satz, eine Regel auf bereits eingetroffene Mail anwenden |
+| [Kalender](De-Features-Calendar) | Die vier Ansichten und das Zeitraster, Termine anlegen und bearbeiten, Wiederholungen, eine einzelne Termininstanz bearbeiten, der angedockte Bereich |
+| [Einladungen und Termine aus E-Mails](De-Features-Calendar-Invitations) | Zu- und Absagen, Termine aus Einladungen und aus gewöhnlichem Fließtext, Vorschläge, „Demnächst“ |
+| [Erinnerungen](De-Features-Calendar-Alerts) | Erinnerungen setzen, wie sie zugestellt werden, was eine frische Installation braucht, damit sie ankommen |
+| [Verbundene Kalender](De-Features-Calendar-Sync) | Google-, Microsoft- und CalDAV-Kalender abonnieren, Abgleich in beide Richtungen, ICS-Import, -Export und Feed-Abonnements, doppelte Termine |
+| [Teilen und Buchen](De-Features-Calendar-Sharing) | Freigabelinks und was jeder preisgibt, Buchungsseiten, wie eine Buchung ankommt |
+| [Dateien und Integrationen](De-Features-Integrations) | Anhängen aus und Speichern in Drive, Photos, OneDrive, Dropbox, Nextcloud und Immich |
+| [Sicherheit](De-Features-Security) | Zwei-Faktor-Authentifizierung, Wiederherstellungscodes, gemerkte Geräte, App-Passwörter, Sitzungen |
+| [Andere Clients](De-Features-Clients) | Einen JMAP-Client verbinden, Passwörter pro App, die PWA und Browser-Benachrichtigungen |
+| [Darstellung](De-Features-Appearance) | Themes, eigene Farben und Hintergrund, Import und Export, Sprache |
+| [Administration](De-Features-Admin) | Benutzer und Rollen, Integrationen freischalten, Monitoring, Warteschlangen und der Versions-Chip |
+
+## Installieren und betreiben
+
+| Seite | Worum es geht |
+|---|---|
+| [Docker Compose](De-Install-Docker) | Der unterstützte Weg, von Anfang bis Ende |
+| [Hinweise zu den Plattformen](De-Install-Platforms) | Linux, Windows über WSL2, macOS und NAS-Geräte |
+| [Hinter einem Reverse Proxy](De-Install-Reverse-Proxy) | TLS, `APP_PUBLIC_URL`, `TRUSTED_PROXIES` — und was ohne sie kaputtgeht |
+| [Konfigurationsreferenz](De-Install-Configuration) | Jede Umgebungsvariable, was sie tut und was passiert, wenn sie falsch steht |
+| [Sichern und Wiederherstellen](De-Install-Backup-Restore) | Was zu sichern ist, der Verschlüsselungsschlüssel und die Wiederherstellung auf einem neuen Host |
+| [Aktualisieren](De-Install-Upgrading) | Migrationen laufen beim Start, was das bedeutet, und wie du erkennst, welcher Build läuft |
+| [Fehlersuche](De-Install-Troubleshooting) | Health-Checks, die Warteschlange, Protokolle und die Fehler, die tatsächlich vorgekommen sind |
+
+## Anbieter
+
+Jede Seite nennt die genaue Konsole, die genauen Häkchen und die genauen Redirect-URIs.
+
+| Seite | Worum es geht |
+|---|---|
+| [Google](De-Providers-Google) | Cloud-Projekt, OAuth-Client, Scopes für Mail und Kalender, Pub/Sub für Gmail-Push, Watch-Kanäle für den Kalender und Domain-Verifizierung |
+| [Microsoft](De-Providers-Microsoft) | App-Registrierung in Azure, Redirect-URIs, delegierte Berechtigungen, Wahl des Tenants, Graph-Abonnements |
+| [IMAP und SMTP](De-Providers-Imap-Smtp) | Gewöhnliche Postfächer, IDLE, und die Einstellungen, über die sich die Server uneinig sind |
+| [CalDAV](De-Providers-Caldav) | Discovery, App-Passwörter, und die Server, die getestet wurden |
+| [ICS-Feeds](De-Providers-Ics-Feeds) | Einen veröffentlichten Kalender per URL abonnieren, und warum manche Adressen abgelehnt werden |
+
+## Wie es funktioniert
+
+Tiefer als die Notizen in [CONTRIBUTING](https://github.com/karatektus/pl_mail/blob/main/CONTRIBUTING.md), und gedacht für jemanden, der
+plMail prüft oder erweitert, statt es zu betreiben.
+
+| Seite | Worum es geht |
+|---|---|
+| [Architektur](De-Internals-Architecture) | Die Schichten, was wo liegt, und die Regeln, die das so halten |
+| [Mail-Ingest](De-Internals-Mail-Ingest) | Der Weg vom Anbieter in die Datenbank, Zuordnung zu Konversationen, Kategorisierung |
+| [Das Kalendermodell](De-Internals-Calendar-Model) | JSCalendar in jsonb, projizierte Spalten, Termininstanzen, Wiederholungen und Ausnahmen |
+| [Die Sync-Engine](De-Internals-Calendar-Sync-Engine) | Der Treibervertrag, den jeder Anbieter erfüllt, Push-Kanäle, Deduplizierung |
+| [Terminerkennung](De-Internals-Event-Extraction) | Wie aus einer Einladung und wie aus einem Satz ein Kalendereintrag wird |
+| [JMAP](De-Internals-Jmap) | Was umgesetzt ist, was bewusst nicht, und die Id-Räume |
+| [Sicherheitsmodell](De-Internals-Security-Model) | Verschlüsselung im Ruhezustand, die Geheimnisdatei, Token, und was ein öffentlicher Link erreicht |
+
+Wer einen Client schreibt, sollte zusätzlich
+[Client development](De-Client-Development) lesen — die Referenz auf Protokollebene.
+
+---
+
+## Konventionen auf diesen Seiten
+
+- **Befehle** stehen so, wie du sie gegen eine Compose-Installation ausführen würdest:
+  `docker compose exec php php bin/console <command>`. Lass das Präfix weg, wenn du plMail
+  direkt betreibst.
+- **Pfade in den Einstellungen** werden als `Einstellungen → Kalender → Verbundene Kalender`
+  geschrieben.
+- **Ein Abschnitt „Fallstricke“** am Ende einer Seite sammelt die Fallen — den Fehler, dessen
+  Ursache sich aus dem Symptom nicht erschließt. Sie stehen dort, weil sie passiert sind.
+
+
+---
+
+*This page is generated from [`docs/de/README.md`](https://github.com/karatektus/pl_mail/blob/main/docs/de/README.md). Edit it there — changes made here are overwritten on the next push to `main`.*
