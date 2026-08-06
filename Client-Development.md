@@ -38,8 +38,8 @@ Concretely, **stop and ask before** you:
 - invent local state (custom keywords, shadow flags, local-only labels) that can't round-trip;
 - denormalise or cache something in a way that would break if the server later did it properly.
 
-Things this document flags as **not implemented** — `Email/queryChanges`, anchor paging, JMAP
-Contacts, JWT issuance, a cross-account unified query — are all *candidates for
+Things this document flags as **not implemented** — `Email/queryChanges`, anchor paging, JWT
+issuance, a cross-account unified query — are all *candidates for
 being built*, not permanent constraints. Raise the need with the maintainer and decide together
 whether it belongs in the server or the client.
 
@@ -63,6 +63,18 @@ know before you ask:
   recurrence client-side. Occurrences are materialised server-side to a bounded horizon for good
   reasons (an unbounded `FREQ=DAILY` has no last instance), and a client that expands rules itself
   will disagree with the web UI at DST boundaries and on overridden instances.
+
+**And the second half of that promise now exists.** "Do not expand recurrence rules yourself" was
+an instruction with no way to obey it cheaply: a collapsed `CalendarEvent/query` names a series
+without saying which days it lands on, so drawing a month meant one query per day. Send
+`expandRecurrences: true` and the same query answers one entry per *occurrence*, in start order,
+with `position`/`limit`/`total` counting occurrences — one query for the month. Each occurrence id
+is `<eventId>_<recurrenceId>`, e.g. `42_20260304T090000Z`; **treat it as opaque**, hand it straight
+to `CalendarEvent/get` (the usual `#ids` pairing works), and read `start` and `recurrenceId` off the
+object rather than out of the id. One-off events keep their plain series id, and with the argument
+absent or false nothing about the response changed. `CalendarEvent/set` does not accept an
+occurrence id and says so; the object's `seriesId` is the id you write through. Full shape,
+including what an expanded query refuses and why, in [JMAP](Internals-Jmap).
 
 The corollary: **when you read something surprising here, check it against the code before designing
 around it.** `src/Jmap/` is the authority, and it moves.
@@ -443,7 +455,10 @@ paths**, and always re-read `apiUrl` etc. from here:
           "emailQuerySortOptions": ["receivedAt", "from", "to", "subject", "size"],
           "mayCreateTopLevelMailbox": true
         },
-        "urn:ietf:params:jmap:submission": { "maxDelayedSend": 0, "submissionExtensions": {} }
+        "urn:ietf:params:jmap:submission": {
+          "maxDelayedSend": 2592000,
+          "submissionExtensions": { "FUTURERELEASE": ["HOLDFOR", "HOLDUNTIL"] }
+        }
       }
     }
   },
@@ -554,7 +569,7 @@ Everything registered in [`src/Jmap/Method/`](https://raw.githubusercontent.com/
 | `Thread/set` | plMail extension. One property, `snoozedUntil` — see §4. |
 | `SearchSnippet/get` | |
 | `Calendar/get` | `urn:plmail:params:jmap:calendars`. One account serves calendars. |
-| `CalendarEvent/get` / `CalendarEvent/query` / `CalendarEvent/set` | An id is the series, not an occurrence; `/query` requires a date window. |
+| `CalendarEvent/get` / `CalendarEvent/query` / `CalendarEvent/set` | An id is the series, not an occurrence; `/query` requires a date window, and `expandRecurrences: true` makes it answer per occurrence. |
 | `EmailSubmission/get` / `EmailSubmission/set` / `EmailSubmission/changes` | |
 | `Identity/get` / `Identity/set` | |
 
@@ -570,7 +585,10 @@ your client wants one, **ask for it rather than engineering around it** (see [§
 - **`Email/query` always returns `total`; `Mailbox/query` only with `calculateTotal: true`.**
 - **`VacationResponse/*` and `Blob/copy`** are absent. `SearchSnippet/get` is not — it was listed
   here as missing while `SearchSnippetGetMethod` was in the tree.
-- **No JMAP Contacts.** Calendars are served, under `urn:plmail:params:jmap:calendars`; there is no
+- **Contacts are autocomplete only.** `Contact/autocomplete`, under
+  `urn:plmail:params:jmap:contacts`, returns ranked recipient suggestions; there is no
+  `Contact/get`, `/query` or `/set` — the address book is harvested from mail headers, not writable.
+  Calendars are served, under `urn:plmail:params:jmap:calendars`; there is no
   `Calendar/set` and no `/changes` on either type, because calendars cannot calculate changes — see
   [JMAP](Internals-Jmap).
 
@@ -714,6 +732,15 @@ Creates drafts, updates keywords and `mailboxIds`, and "destroys".
   app archives in Gmail.
 - `ifInState` is honoured — use it for conflict detection on batch mutations.
 - Draft creation writes through the same draft writer the composer uses.
+- **`attachments` works on `update` as well as `create`, and is a whole value.**
+  Attach a file to a draft that already exists by sending the complete list you want it to end
+  up with — the `p-` blobIds `Email/get` gave you for the parts you are keeping, plus the `u-`
+  blobId of whatever you just uploaded. Parts you leave out are removed, and their bytes are
+  deleted. A part re-listed by its `p-` blobId keeps its id and is not re-uploaded; supply a
+  different `name` on it and the file is renamed. There is no need to recreate the draft.
+- **A blobId that will not resolve fails the whole update.** You get
+  `notUpdated[id].type = "invalidProperties"` and *nothing* in that patch is applied — not the
+  attachments, not the subject beside them. Retry the whole patch after re-uploading.
 
 **Semantic reminder:** "archived" in plMail's domain model means *carries no Inbox label*. To archive,
 remove the Inbox mailbox id. The Archive label itself is IMAP location bookkeeping for plain-IMAP
@@ -742,13 +769,40 @@ Things to know:
 - **The web UI's undo-send grace period is deliberately NOT applied to JMAP submissions.** A JMAP
   client asked to send *now*. If you want an undo window in your app, implement it client-side by
   delaying the submission call.
-- `maxDelayedSend` is `0` — there is no scheduled send.
-- Errors: `invalidProperties` (missing/unknown `emailId`), `alreadyExists` (already sent),
-  `noRecipients`.
+- **Scheduled send** is supported, in the spec's spelling: RFC 8621 §7 carries the SMTP
+  FUTURERELEASE extension (RFC 4865) as envelope parameters rather than defining a property.
+  Put `HOLDFOR` (seconds) *or* `HOLDUNTIL` (a date-time) — not both — in
+  `envelope.mailFrom.parameters`, and read the real release time back off `sendAt`:
+
+  ```json
+  ["EmailSubmission/set", {
+    "accountId": "7",
+    "create": { "s1": {
+      "emailId": "#draft1",
+      "envelope": { "mailFrom": { "parameters": { "HOLDFOR": "3600" } } }
+    } }
+  }, "c0"]
+  ```
+
+  `maxDelayedSend` in the account's submission capabilities is the ceiling — 30 days — and it is
+  enforced, not clamped: a longer hold is refused rather than shortened. A hold that has already
+  elapsed sends immediately. The rest of the envelope is checked rather than applied: plMail sends
+  the From and the recipients stored on the Email, so a `mailFrom.email` or `rcptTo` naming anything
+  else is refused instead of silently ignored.
+- **Cancelling before release**: update the submission's `undoStatus` to `"canceled"`. That is
+  reliable while the mail is held, a race once it has been dispatched with no hold, and refused with
+  `cannotUnsend` once it has been sent. Note that a canceled submission is not gettable afterwards —
+  the Email is an unsent draft again, so `EmailSubmission/get` answers `notFound`.
+- Errors: `invalidProperties` (missing/unknown `emailId`, malformed envelope, hold too long),
+  `forbiddenFrom` (an `identityId` this account may not send as), `invalidRecipients`,
+  `alreadyExists` (already sent), `noRecipients`, `cannotUnsend`.
 
 **Identities** come from the same list the web composer's From dropdown shows — the account's
 sendable aliases, primary first. An account with no alias rows yet yields one synthetic identity for
-the account address itself. Always let the user pick, and default to the primary.
+the account address itself. Always let the user pick, and default to the primary: the `identityId`
+on a submission decides the From address the mail really goes out with, and one that is not an
+identity of that account is refused with `forbiddenFrom` rather than falling back to the account
+address.
 
 ### Blobs: upload and download
 
@@ -866,9 +920,10 @@ Ordered roughly by how much users will miss them.
 
 **Writing**
 - Compose, reply, reply-all, forward. Rich text.
-- Contact autocomplete (harvested from synced mail server-side; there is no JMAP Contacts — for a
-  native client, either cache addresses locally from mail you've seen or fall back to the OS address
-  book).
+- Contact autocomplete (harvested from synced mail server-side; ask `Contact/autocomplete` under
+  `urn:plmail:params:jmap:contacts` — the server ranks over the whole address book, so it beats a
+  local cache. The OS address book remains a sensible *supplement* for people the user has never
+  mailed).
 - Send from any account **and any sendable alias** — always show the From picker.
 - Draft autosave.
 - Undo send (client-side for JMAP; see above).

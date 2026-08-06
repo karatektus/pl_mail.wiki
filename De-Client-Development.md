@@ -1,4 +1,4 @@
-<!-- translated-from: CLIENT_DEVELOPMENT.md sha1:e8b507a009a17b4a74b8b3d040491e1aa38aaf35 -->
+<!-- translated-from: CLIENT_DEVELOPMENT.md sha1:ab0266727ebf76b04376fcf2e8d7bfd1d42a5961 -->
 # Einen Client für plMail bauen
 
 Alles, was eine Entwicklerin (oder ein Agent) braucht, um einen *neuen* plMail-Client zu schreiben
@@ -47,7 +47,7 @@ Konkret: **halt inne und frag nach, bevor du**
   ordentlich täte.
 
 Was dieses Dokument als **nicht implementiert** kennzeichnet — `Email/queryChanges`,
-Anchor-Paging, JMAP Contacts, JWT-Ausgabe, eine kontoübergreifende
+Anchor-Paging, JWT-Ausgabe, eine kontoübergreifende
 vereinigte Abfrage — sind allesamt *Kandidaten für den Bau*, keine dauerhaften Einschränkungen.
 Bring den Bedarf beim Maintainer zur Sprache und entscheidet gemeinsam, ob er in den Server oder
 in den Client gehört.
@@ -74,6 +74,20 @@ solltest du wissen, bevor du fragst:
   materialisiert, und das aus guten Gründen (ein unbegrenztes `FREQ=DAILY` hat keine letzte
   Instanz); ein Client, der Regeln selbst expandiert, wird an Zeitumstellungen und bei
   überschriebenen Instanzen von der Web-Oberfläche abweichen.
+
+**Und die zweite Hälfte dieses Versprechens gibt es jetzt.** „Expandiere Serienregeln nicht
+selbst" war eine Anweisung ohne günstigen Weg, ihr zu folgen: Eine eingeklappte
+`CalendarEvent/query` benennt eine Serie, ohne zu sagen, an welchen Tagen sie liegt — einen Monat
+zu zeichnen hieß also eine Abfrage pro Tag. Schick `expandRecurrences: true`, und dieselbe
+Abfrage antwortet mit einem Eintrag je *Termininstanz*, nach Beginn sortiert, wobei
+`position`/`limit`/`total` Instanzen zählen — eine Abfrage für den Monat. Jede Instanz-ID lautet
+`<eventId>_<recurrenceId>`, z. B. `42_20260304T090000Z`; **behandle sie als opak**, gib sie direkt
+an `CalendarEvent/get` (die übliche `#ids`-Paarung funktioniert) und lies `start` und
+`recurrenceId` vom Objekt statt aus der ID. Einmalige Termine behalten ihre schlichte Serien-ID,
+und ohne das Argument oder mit `false` hat sich an der Antwort nichts geändert.
+`CalendarEvent/set` nimmt keine Instanz-ID an und sagt das auch; `seriesId` am Objekt ist die ID,
+über die du schreibst. Die vollständige Form, samt dem, was eine expandierte Abfrage verweigert
+und warum, steht in [JMAP](De-Internals-Jmap).
 
 Daraus folgt: **Wenn du hier etwas Überraschendes liest, gleiche es mit dem Code ab, bevor du
 darum herum entwirfst.** `src/Jmap/` ist die maßgebliche Quelle, und sie bewegt sich.
@@ -491,7 +505,10 @@ niemals fest**, und lies `apiUrl` und Konsorten immer wieder von hier:
           "emailQuerySortOptions": ["receivedAt", "from", "to", "subject", "size"],
           "mayCreateTopLevelMailbox": true
         },
-        "urn:ietf:params:jmap:submission": { "maxDelayedSend": 0, "submissionExtensions": {} }
+        "urn:ietf:params:jmap:submission": {
+          "maxDelayedSend": 2592000,
+          "submissionExtensions": { "FUTURERELEASE": ["HOLDFOR", "HOLDUNTIL"] }
+        }
       }
     }
   },
@@ -611,7 +628,7 @@ Alles, was in [`src/Jmap/Method/`](https://raw.githubusercontent.com/karatektus/
 | `Thread/set` | plMail-Erweiterung. Eine Eigenschaft, `snoozedUntil` — siehe §4. |
 | `SearchSnippet/get` | |
 | `Calendar/get` | `urn:plmail:params:jmap:calendars`. Kalender liefert genau ein Konto. |
-| `CalendarEvent/get` / `CalendarEvent/query` / `CalendarEvent/set` | Eine ID ist die Serie, nicht eine Termininstanz; `/query` verlangt einen Zeitraum. |
+| `CalendarEvent/get` / `CalendarEvent/query` / `CalendarEvent/set` | Eine ID ist die Serie, nicht eine Termininstanz; `/query` verlangt einen Zeitraum, und `expandRecurrences: true` lässt sie je Termininstanz antworten. |
 | `EmailSubmission/get` / `EmailSubmission/set` / `EmailSubmission/changes` | |
 | `Identity/get` / `Identity/set` | |
 
@@ -628,7 +645,10 @@ konstruieren** (siehe [§0](#0-lies-das-zuerst-der-server-wird-aktiv-weiterentwi
 - **`Email/query` liefert immer `total`; `Mailbox/query` nur mit `calculateTotal: true`.**
 - **`VacationResponse/*` und `Blob/copy`** fehlen. `SearchSnippet/get` nicht — es stand hier als
   fehlend, während `SearchSnippetGetMethod` bereits im Baum lag.
-- **Kein JMAP Contacts.** Kalender werden bedient, unter `urn:plmail:params:jmap:calendars`; es
+- **Kontakte sind nur Autovervollständigung.** `Contact/autocomplete`, unter
+  `urn:plmail:params:jmap:contacts`, liefert gereihte Empfängervorschläge; es gibt kein
+  `Contact/get`, `/query` oder `/set` — das Adressbuch wird aus Mail-Headern geerntet und ist nicht
+  beschreibbar. Kalender werden bedient, unter `urn:plmail:params:jmap:calendars`; es
   gibt kein `Calendar/set` und kein `/changes` auf beiden Typen, weil Kalender keine Änderungen
   berechnen können — siehe [JMAP](De-Internals-Jmap).
 
@@ -785,6 +805,16 @@ Legt Entwürfe an, aktualisiert Keywords und `mailboxIds`, und „zerstört".
   also genauso wie eine im Browser gemachte. Aus deiner App zu archivieren archiviert in Gmail.
 - `ifInState` wird beachtet — nimm es zur Konflikterkennung bei Stapelmutationen.
 - Das Anlegen von Entwürfen geht durch denselben Draft-Writer, den auch der Editor verwendet.
+- **`attachments` funktioniert bei `update` genauso wie bei `create` und ist ein ganzer Wert.**
+  Häng eine Datei an einen bereits bestehenden Entwurf, indem du die vollständige Liste schickst,
+  die am Ende dranhängen soll — die `p-`-BlobIDs, die dir `Email/get` für die behaltenen Teile
+  gegeben hat, plus die `u-`-BlobID des gerade Hochgeladenen. Weggelassene Teile werden entfernt
+  und ihre Bytes gelöscht. Ein per `p-`-BlobID erneut aufgeführter Teil behält seine ID und wird
+  nicht neu hochgeladen; gibst du dabei einen anderen `name` an, wird die Datei umbenannt. Du
+  musst den Entwurf nicht neu anlegen.
+- **Eine BlobID, die sich nicht auflösen lässt, bringt das ganze Update zu Fall.** Du bekommst
+  `notUpdated[id].type = "invalidProperties"`, und *nichts* aus diesem Patch wird angewendet —
+  weder die Anhänge noch der Betreff daneben. Lade neu hoch und schick den ganzen Patch erneut.
 
 **Semantische Erinnerung:** „archiviert" heißt in plMails Domänenmodell *trägt kein
 Posteingangs-Label*. Zum Archivieren entfernst du die Mailbox-ID des Posteingangs. Das
@@ -815,14 +845,44 @@ Was du wissen solltest:
 - **Die Kulanzfrist der Web-Oberfläche zum Rückgängigmachen wird bei JMAP-Submissions bewusst
   NICHT angewandt.** Ein JMAP-Client hat darum gebeten, *jetzt* zu senden. Wenn du in deiner App
   ein Rückgängig-Fenster willst, bau es clientseitig, indem du den Submission-Aufruf verzögerst.
-- `maxDelayedSend` ist `0` — es gibt kein terminiertes Senden.
-- Fehler: `invalidProperties` (fehlende/unbekannte `emailId`), `alreadyExists` (bereits
-  gesendet), `noRecipients`.
+- **Terminiertes Senden** wird unterstützt, und zwar in der Schreibweise der Spezifikation:
+  RFC 8621 §7 führt die SMTP-Erweiterung FUTURERELEASE (RFC 4865) als Envelope-Parameter mit,
+  statt eine eigene Eigenschaft zu definieren. Setze `HOLDFOR` (Sekunden) *oder* `HOLDUNTIL`
+  (einen Zeitpunkt) — nicht beides — in `envelope.mailFrom.parameters` und lies die echte
+  Freigabezeit an `sendAt` ab:
+
+  ```json
+  ["EmailSubmission/set", {
+    "accountId": "7",
+    "create": { "s1": {
+      "emailId": "#draft1",
+      "envelope": { "mailFrom": { "parameters": { "HOLDFOR": "3600" } } }
+    } }
+  }, "c0"]
+  ```
+
+  `maxDelayedSend` in den Submission-Capabilities des Kontos ist die Obergrenze — 30 Tage — und
+  sie wird durchgesetzt, nicht gekappt: Eine längere Haltezeit wird abgelehnt statt verkürzt.
+  Eine bereits verstrichene Haltezeit sendet sofort. Der Rest des Envelopes wird geprüft, aber
+  nicht angewandt: plMail sendet an die auf der Email gespeicherten Empfänger und mit der dort
+  gespeicherten Absenderadresse, eine abweichende `mailFrom.email` oder ein abweichendes
+  `rcptTo` wird also abgelehnt statt stillschweigend ignoriert.
+- **Abbrechen vor der Freigabe**: Setze `undoStatus` der Submission per Update auf `"canceled"`.
+  Das ist verlässlich, solange die Nachricht gehalten wird, ein Wettlauf, sobald sie ohne
+  Haltezeit eingereiht wurde, und wird mit `cannotUnsend` abgelehnt, sobald sie gesendet ist.
+  Beachte: Eine abgebrochene Submission ist danach nicht abrufbar — die Email ist wieder ein
+  ungesendeter Entwurf, `EmailSubmission/get` antwortet also mit `notFound`.
+- Fehler: `invalidProperties` (fehlende/unbekannte `emailId`, fehlerhafter Envelope, zu lange
+  Haltezeit), `forbiddenFrom` (eine `identityId`, unter der dieses Konto nicht senden darf),
+  `invalidRecipients`, `alreadyExists` (bereits gesendet), `noRecipients`, `cannotUnsend`.
 
 **Identitäten** kommen aus derselben Liste, die auch das Von-Auswahlfeld des Web-Editors zeigt —
 die sendefähigen Aliase des Kontos, das primäre zuerst. Ein Konto ohne Alias-Zeilen ergibt eine
 synthetische Identität für die Kontoadresse selbst. Lass immer die Nutzerin wählen, und
-voreingestellt ist das primäre.
+voreingestellt ist das primäre: Die `identityId` einer Submission entscheidet über die
+Absenderadresse, mit der die Nachricht tatsächlich hinausgeht, und eine, die keine Identität
+dieses Kontos ist, wird mit `forbiddenFrom` abgelehnt, statt auf die Kontoadresse
+zurückzufallen.
 
 ### Blobs: hochladen und herunterladen
 
@@ -952,9 +1012,10 @@ Grob danach geordnet, wie sehr Nutzerinnen sie vermissen werden.
 
 **Schreiben**
 - Verfassen, antworten, allen antworten, weiterleiten. Formatierter Text.
-- Autovervollständigung von Kontakten (serverseitig aus synchronisierter Mail geerntet; es gibt
-  kein JMAP Contacts — für einen nativen Client entweder Adressen aus gesehener Mail lokal cachen
-  oder auf das Adressbuch des Betriebssystems zurückfallen).
+- Autovervollständigung von Kontakten (serverseitig aus synchronisierter Mail geerntet; frag
+  `Contact/autocomplete` unter `urn:plmail:params:jmap:contacts` — der Server reiht über das ganze
+  Adressbuch und schlägt damit jeden lokalen Cache. Das Adressbuch des Betriebssystems bleibt eine
+  sinnvolle *Ergänzung* für Menschen, denen der Nutzer noch nie geschrieben hat).
 - Senden aus jedem Konto **und jedem sendefähigen Alias** — zeig immer die Von-Auswahl.
 - Automatisches Speichern von Entwürfen.
 - Senden rückgängig machen (bei JMAP clientseitig; siehe oben).
