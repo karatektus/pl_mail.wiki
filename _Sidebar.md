@@ -24,6 +24,7 @@
 - [Behind a reverse proxy](Install-Reverse-Proxy)
 - [Configuration reference](Install-Configuration)
 - [Backup and restore](Install-Backup-Restore)
+- [Configuration backup](Install-Config-Backup)
 - [Upgrading](Install-Upgrading)
 - [Troubleshooting](Install-Troubleshooting)
 

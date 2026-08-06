@@ -48,6 +48,7 @@ mechanism behind it.
 | [Behind a reverse proxy](Install-Reverse-Proxy) | TLS, `APP_PUBLIC_URL`, `TRUSTED_PROXIES`, and what breaks without them |
 | [Configuration reference](Install-Configuration) | Every environment variable, what it does and what happens if it is wrong |
 | [Backup and restore](Install-Backup-Restore) | What to back up, the encryption key, and restoring onto a new host |
+| [Configuration backup](Install-Config-Backup) | Carrying an install's settings and credentials to another one, as one encrypted file |
 | [Upgrading](Install-Upgrading) | Migrations run on boot, what that means, and how to tell which build is running |
 | [Troubleshooting](Install-Troubleshooting) | Health checks, the queue, logs, and the failures that have actually happened |
 

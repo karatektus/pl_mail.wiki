@@ -1,4 +1,4 @@
-<!-- translated-from: README.md sha1:09db3ee4cac9d287547887f24392f28a6899342e -->
+<!-- translated-from: README.md sha1:51634b0e6859cd1836b263f678af628da764270f -->
 
 # plMail-Dokumentation
 
@@ -50,6 +50,7 @@ wo der Mechanismus dahinter steht.
 | [Hinter einem Reverse Proxy](De-Install-Reverse-Proxy) | TLS, `APP_PUBLIC_URL`, `TRUSTED_PROXIES` — und was ohne sie kaputtgeht |
 | [Konfigurationsreferenz](De-Install-Configuration) | Jede Umgebungsvariable, was sie tut und was passiert, wenn sie falsch steht |
 | [Sichern und Wiederherstellen](De-Install-Backup-Restore) | Was zu sichern ist, der Verschlüsselungsschlüssel und die Wiederherstellung auf einem neuen Host |
+| [Konfigurationssicherung](De-Install-Config-Backup) | Einstellungen und Zugangsdaten einer Installation als eine verschlüsselte Datei zu einer anderen tragen |
 | [Aktualisieren](De-Install-Upgrading) | Migrationen laufen beim Start, was das bedeutet, und wie du erkennst, welcher Build läuft |
 | [Fehlersuche](De-Install-Troubleshooting) | Health-Checks, die Warteschlange, Protokolle und die Fehler, die tatsächlich vorgekommen sind |
 
