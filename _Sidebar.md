@@ -5,6 +5,7 @@
 
 - [Mail](Features-Mail)
 - [Accounts and aliases](Features-Accounts)
+- [Account health](Features-Health)
 - [Filters](Features-Filters)
 - [Calendar](Features-Calendar)
 - [Invitations and events from mail](Features-Calendar-Invitations)
