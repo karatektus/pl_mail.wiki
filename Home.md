@@ -27,7 +27,7 @@ mechanism behind it.
 |---|---|
 | [Mail](Features-Mail) | Reading, threads, labels, search and its operators, snooze, attachments, composing, signatures, emoji and inline images, scheduled send, read receipts, drafts, undo send |
 | [Accounts and aliases](Features-Accounts) | Adding Gmail, Outlook and IMAP accounts, sending aliases, per-account settings |
-| [Account health](Features-Health) | What is broken and what fixes it, reconnecting an account without losing its mail |
+| [Account health](Features-Health) | What is broken and what fixes it, reconnecting an account without losing its mail, the two ways push breaks |
 | [Filters](Features-Filters) | Condition trees, actions, the plain-English restatement, applying a rule to mail that already arrived |
 | [Calendar](Features-Calendar) | The four views and the time grid, creating and editing events, recurrence, editing one occurrence, the docked pane |
 | [Invitations and events from mail](Features-Calendar-Invitations) | RSVP, events extracted from invitations and from ordinary prose, proposals, Happening Soon |
@@ -37,7 +37,7 @@ mechanism behind it.
 | [Files and integrations](Features-Integrations) | Attaching from and saving to Drive, Photos, OneDrive, Dropbox, Nextcloud and Immich |
 | [Security](Features-Security) | Two-factor authentication, recovery codes, remembered devices, app passwords, sessions |
 | [Other clients](Features-Clients) | Connecting a JMAP client, per-app passwords, the PWA and browser notifications |
-| [Appearance](Features-Appearance) | Themes, custom colours and background, import and export, language |
+| [Appearance](Features-Appearance) | Themes, custom colours and background, the live preview, what a list row shows, typeface and text size, per-pane density, import and export, language |
 | [Administration](Features-Admin) | Users and roles, enabling integrations, monitoring, queues and the version chip |
 
 ## Installing and running
