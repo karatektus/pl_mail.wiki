@@ -27,6 +27,7 @@
 - [Backup and restore](Install-Backup-Restore)
 - [Configuration backup](Install-Config-Backup)
 - [Upgrading](Install-Upgrading)
+- [Demo mode](Install-Demo-Mode)
 - [Troubleshooting](Install-Troubleshooting)
 
 **Providers**

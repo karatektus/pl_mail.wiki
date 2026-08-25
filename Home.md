@@ -51,6 +51,7 @@ mechanism behind it.
 | [Backup and restore](Install-Backup-Restore) | What to back up, the encryption key, and restoring onto a new host |
 | [Configuration backup](Install-Config-Backup) | Carrying an install's settings and credentials to another one, as one encrypted file |
 | [Upgrading](Install-Upgrading) | Migrations run on boot, what that means, and how to tell which build is running |
+| [Demo mode](Install-Demo-Mode) | Hosting a public demo: throwaway mailboxes, scripted mail, and what it switches off |
 | [Troubleshooting](Install-Troubleshooting) | Health checks, the queue, logs, and the failures that have actually happened |
 
 ## Providers
