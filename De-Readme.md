@@ -1,4 +1,4 @@
-<!-- translated-from: README.md sha1:03bd51444ebe373d2f1ffe58813794dcc62a4c93 -->
+<!-- translated-from: README.md sha1:6068a5de0b9b1f1c887145d2aa12895e74623be9 -->
 
 # plMail-Dokumentation
 
@@ -79,6 +79,7 @@ plMail prüft oder erweitert, statt es zu betreiben.
 | [Mail-Ingest](De-Internals-Mail-Ingest) | Der Weg vom Anbieter in die Datenbank, Zuordnung zu Konversationen, Kategorisierung |
 | [Das Kalendermodell](De-Internals-Calendar-Model) | JSCalendar in jsonb, projizierte Spalten, Termininstanzen, Wiederholungen und Ausnahmen |
 | [Die Sync-Engine](De-Internals-Calendar-Sync-Engine) | Der Treibervertrag, den jeder Anbieter erfüllt, Push-Kanäle, Deduplizierung |
+| [KI-Unterstützung](Internals-Ai-Assist) | Die optionalen Modell-Funktionen: was standardmäßig aus ist und warum das Vektor-Design ohne pgvector auskommt |
 | [Terminerkennung](De-Internals-Event-Extraction) | Wie aus einer Einladung und wie aus einem Satz ein Kalendereintrag wird |
 | [JMAP](De-Internals-Jmap) | Was umgesetzt ist, was bewusst nicht, und die Id-Räume |
 | [Sicherheitsmodell](De-Internals-Security-Model) | Verschlüsselung im Ruhezustand, die Geheimnisdatei, Token, und was ein öffentlicher Link erreicht |

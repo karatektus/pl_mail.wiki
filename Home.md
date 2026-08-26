@@ -77,6 +77,7 @@ or extending plMail rather than running it.
 | [Mail ingest](Internals-Mail-Ingest) | The pipeline from provider to database, threading, categorisation |
 | [The calendar model](Internals-Calendar-Model) | JSCalendar in jsonb, projected columns, occurrences, recurrence and overrides |
 | [The sync engine](Internals-Calendar-Sync-Engine) | The driver contract every provider implements, push channels, deduplication |
+| [AI assistance](Internals-Ai-Assist) | The optional model features: what is off by default, and why the vector design avoids pgvector |
 | [Event extraction](Internals-Event-Extraction) | How an invitation and how a sentence become a calendar entry |
 | [JMAP](Internals-Jmap) | What is implemented, what is deliberately not, and the id spaces |
 | [Security model](Internals-Security-Model) | Encryption at rest, the secrets file, tokens, and what a public link can reach |

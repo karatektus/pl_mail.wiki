@@ -44,6 +44,7 @@
 - [Mail ingest](Internals-Mail-Ingest)
 - [The calendar model](Internals-Calendar-Model)
 - [The sync engine](Internals-Calendar-Sync-Engine)
+- [AI assistance](Internals-Ai-Assist)
 - [Event extraction](Internals-Event-Extraction)
 - [JMAP](Internals-Jmap)
 - [Security model](Internals-Security-Model)
