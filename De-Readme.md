@@ -1,4 +1,4 @@
-<!-- translated-from: README.md sha1:6068a5de0b9b1f1c887145d2aa12895e74623be9 -->
+<!-- translated-from: README.md sha1:4b74a1a04ac86bed54de961461b843a44958943b -->
 
 # plMail-Dokumentation
 
@@ -37,10 +37,10 @@ wo der Mechanismus dahinter steht.
 | [Verbundene Kalender](De-Features-Calendar-Sync) | Google-, Microsoft- und CalDAV-Kalender abonnieren, Abgleich in beide Richtungen, ICS-Import, -Export und Feed-Abonnements, doppelte Termine |
 | [Teilen und Buchen](De-Features-Calendar-Sharing) | Freigabelinks und was jeder preisgibt, Buchungsseiten, wie eine Buchung ankommt |
 | [Dateien und Integrationen](De-Features-Integrations) | Anhängen aus und Speichern in Drive, Photos, OneDrive, Dropbox, Nextcloud und Immich |
-| [Sicherheit](De-Features-Security) | Zwei-Faktor-Authentifizierung, Wiederherstellungscodes, gemerkte Geräte, App-Passwörter, Sitzungen |
+| [Sicherheit](De-Features-Security) | Dein Passwort ändern, Zwei-Faktor-Authentifizierung, Wiederherstellungscodes, gemerkte Geräte, App-Passwörter, Sitzungen |
 | [Andere Clients](De-Features-Clients) | Einen JMAP-Client verbinden, Passwörter pro App, die PWA und Browser-Benachrichtigungen |
 | [Darstellung](De-Features-Appearance) | Themes, eigene Farben und Hintergrund, die Live-Vorschau, was eine Listenzeile zeigt, Schriftart und Textgröße, Dichte je Bereich, Import und Export, Sprache |
-| [Administration](De-Features-Admin) | Benutzer und Rollen, Integrationen freischalten, Monitoring, Warteschlangen und der Versions-Chip |
+| [Administration](De-Features-Admin) | Benutzer und Rollen, ein Konto abschalten, Integrationen freischalten, Monitoring, Warteschlangen und der Versions-Chip |
 
 ## Installieren und betreiben
 

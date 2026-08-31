@@ -35,10 +35,10 @@ mechanism behind it.
 | [Connected calendars](Features-Calendar-Sync) | Subscribing to Google, Microsoft and CalDAV calendars, two-way sync, ICS import, export and feed subscriptions, duplicate meetings |
 | [Sharing and booking](Features-Calendar-Sharing) | Share links and what each reveals, appointment pages, how a booking arrives |
 | [Files and integrations](Features-Integrations) | Attaching from and saving to Drive, Photos, OneDrive, Dropbox, Nextcloud and Immich |
-| [Security](Features-Security) | Two-factor authentication, recovery codes, remembered devices, app passwords, sessions |
+| [Security](Features-Security) | Changing your password, two-factor authentication, recovery codes, remembered devices, app passwords, sessions |
 | [Other clients](Features-Clients) | Connecting a JMAP client, per-app passwords, the PWA and browser notifications |
 | [Appearance](Features-Appearance) | Themes, custom colours and background, the live preview, what a list row shows, typeface and text size, per-pane density, import and export, language |
-| [Administration](Features-Admin) | Users and roles, enabling integrations, monitoring, queues and the version chip |
+| [Administration](Features-Admin) | Users and roles, switching an account off, enabling integrations, monitoring, queues and the version chip |
 
 ## Installing and running
 
