@@ -580,6 +580,10 @@ the https address; over a LAN or Tailscale the default is fine as it stands.
 
 It is baked into every endpoint issued, so changing it later forces every device to re-register.
 
+On a LAN or Tailscale address the server also has to be told the endpoint is meant: push endpoints
+on a private address are refused unless their host is in `PUSH_ALLOWED_HOSTS`, because the server
+POSTs to them on every change. Set it to the same host as `SERVER_NAME`.
+
 Payloads are encrypted to the device's own key before they reach it, so the push service cannot read
 mail whichever one you use. It does learn *when* mail arrives, which is the argument for running
 your own rather than a public one.
@@ -642,7 +646,9 @@ your client wants one, **ask for it rather than engineering around it** (see [§
 - **Anchor-based paging is not supported.** `anchor` raises `unsupportedFilter`; use `position` +
   `limit`. Negative positions (anchoring from the end) are rejected **by `Email/query`**;
   `Mailbox/query` does accept them and anchors from the end.
-- **`Email/query` always returns `total`; `Mailbox/query` only with `calculateTotal: true`.**
+- **`Email/query` returns `total` unless you send `calculateTotal: false`; `Mailbox/query` only with
+  `calculateTotal: true`.** Counting is a second query, so a pager that does not show a count
+  should send `false`.
 - **`VacationResponse/*` and `Blob/copy`** are absent. `SearchSnippet/get` is not — it was listed
   here as missing while `SearchSnippetGetMethod` was in the tree.
 - **Contacts are autocomplete only.** `Contact/autocomplete`, under
