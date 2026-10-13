@@ -38,6 +38,7 @@
 - [IMAP and SMTP](Providers-Imap-Smtp)
 - [CalDAV](Providers-Caldav)
 - [ICS feeds](Providers-Ics-Feeds)
+- [Single sign-on](Providers-Oidc)
 
 **How it works**
 
