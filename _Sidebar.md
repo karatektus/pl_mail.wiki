@@ -13,6 +13,7 @@
 - [Reminders](Features-Calendar-Alerts)
 - [Connected calendars](Features-Calendar-Sync)
 - [Sharing and booking](Features-Calendar-Sharing)
+- [Contacts](Features-Contacts)
 - [Files and integrations](Features-Integrations)
 - [Security](Features-Security)
 - [Other clients](Features-Clients)
@@ -37,6 +38,7 @@
 - [Microsoft](Providers-Microsoft)
 - [IMAP and SMTP](Providers-Imap-Smtp)
 - [CalDAV](Providers-Caldav)
+- [CardDAV](Providers-Carddav)
 - [ICS feeds](Providers-Ics-Feeds)
 - [Single sign-on](Providers-Oidc)
 
