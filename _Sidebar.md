@@ -16,6 +16,7 @@
 - [Contacts](Features-Contacts)
 - [Files and integrations](Features-Integrations)
 - [Security](Features-Security)
+- [Encryption](Features-Encryption)
 - [Other clients](Features-Clients)
 - [Appearance](Features-Appearance)
 - [Administration](Features-Admin)
