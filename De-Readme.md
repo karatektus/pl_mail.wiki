@@ -1,4 +1,4 @@
-<!-- translated-from: README.md sha1:e74800675769609c1c1f2dc59dc3323156666c70 -->
+<!-- translated-from: README.md sha1:0d8088e3cf6b34f7119aac66ecb8d58c1b3198d3 -->
 
 # plMail-Dokumentation
 
@@ -51,6 +51,7 @@ wo der Mechanismus dahinter steht.
 |---|---|
 | [Docker Compose](De-Install-Docker) | Der unterstützte Weg, von Anfang bis Ende |
 | [Hinweise zu den Plattformen](De-Install-Platforms) | Linux, Windows über WSL2, macOS und NAS-Geräte |
+| [Unraid](De-Install-Unraid) | Ein plMail-Container neben einem Postgres-Container, aus Community Applications |
 | [Hinter einem Reverse Proxy](De-Install-Reverse-Proxy) | TLS, `APP_PUBLIC_URL`, `TRUSTED_PROXIES` — und was ohne sie kaputtgeht |
 | [Konfigurationsreferenz](De-Install-Configuration) | Jede Umgebungsvariable, was sie tut und was passiert, wenn sie falsch steht |
 | [Sichern und Wiederherstellen](De-Install-Backup-Restore) | Was zu sichern ist, der Verschlüsselungsschlüssel und die Wiederherstellung auf einem neuen Host |
@@ -68,6 +69,7 @@ Jede Seite nennt die genaue Konsole, die genauen Häkchen und die genauen Redire
 | [Google](De-Providers-Google) | Cloud-Projekt, OAuth-Client, Scopes für Mail und Kalender, Pub/Sub für Gmail-Push, Watch-Kanäle für den Kalender und Domain-Verifizierung |
 | [Microsoft](De-Providers-Microsoft) | App-Registrierung in Azure, Redirect-URIs, delegierte Berechtigungen, Wahl des Tenants, Graph-Abonnements |
 | [IMAP und SMTP](De-Providers-Imap-Smtp) | Gewöhnliche Postfächer, IDLE, und die Einstellungen, über die sich die Server uneinig sind |
+| [JMAP](De-Providers-Jmap) | Stalwart, Fastmail und andere JMAP-Server: Mail, Kalender und Kontakte mit einer Anmeldung, Senden über den Server, und Push |
 | [CalDAV](De-Providers-Caldav) | Discovery, App-Passwörter, und die Server, die getestet wurden |
 | [CardDAV](De-Providers-Carddav) | Adressbücher von Nextcloud und anderen Servern: Vorschläge beim Schreiben, Bearbeiten, und Synchronisation in beide Richtungen |
 | [ICS-Feeds](De-Providers-Ics-Feeds) | Einen veröffentlichten Kalender per URL abonnieren, und warum manche Adressen abgelehnt werden |
@@ -86,6 +88,7 @@ plMail prüft oder erweitert, statt es zu betreiben.
 | [Die Sync-Engine](De-Internals-Calendar-Sync-Engine) | Der Treibervertrag, den jeder Anbieter erfüllt, Push-Kanäle, Deduplizierung |
 | [KI-Unterstützung](Internals-Ai-Assist) | Die optionalen Modell-Funktionen: was standardmäßig aus ist und warum das Vektor-Design ohne pgvector auskommt |
 | [Terminerkennung](De-Internals-Event-Extraction) | Wie aus einer Einladung und wie aus einem Satz ein Kalendereintrag wird |
+| [Ordner und Labels](Internals-Folders-And-Labels) | Ein Ordner ist ein Ort, ein Label eine Markierung: das Modell, die Ordneraktionen bei IMAP und die Schritte, die noch kommen |
 | [JMAP](De-Internals-Jmap) | Was umgesetzt ist, was bewusst nicht, und die Id-Räume |
 | [Sicherheitsmodell](De-Internals-Security-Model) | Verschlüsselung im Ruhezustand, die Geheimnisdatei, Token, und was ein öffentlicher Link erreicht |
 

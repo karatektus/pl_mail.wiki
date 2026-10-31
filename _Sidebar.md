@@ -25,6 +25,7 @@
 
 - [Docker Compose](Install-Docker)
 - [Platform notes](Install-Platforms)
+- [Unraid](Install-Unraid)
 - [Behind a reverse proxy](Install-Reverse-Proxy)
 - [Configuration reference](Install-Configuration)
 - [Backup and restore](Install-Backup-Restore)
@@ -38,6 +39,7 @@
 - [Google](Providers-Google)
 - [Microsoft](Providers-Microsoft)
 - [IMAP and SMTP](Providers-Imap-Smtp)
+- [JMAP](Providers-Jmap)
 - [CalDAV](Providers-Caldav)
 - [CardDAV](Providers-Carddav)
 - [ICS feeds](Providers-Ics-Feeds)
@@ -51,5 +53,6 @@
 - [The sync engine](Internals-Calendar-Sync-Engine)
 - [AI assistance](Internals-Ai-Assist)
 - [Event extraction](Internals-Event-Extraction)
+- [Folders and labels](Internals-Folders-And-Labels)
 - [JMAP](Internals-Jmap)
 - [Security model](Internals-Security-Model)

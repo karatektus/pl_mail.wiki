@@ -49,6 +49,7 @@ mechanism behind it.
 |---|---|
 | [Docker Compose](Install-Docker) | The supported path, start to finish |
 | [Platform notes](Install-Platforms) | Linux, Windows via WSL2, macOS, and NAS boxes |
+| [Unraid](Install-Unraid) | One plMail container beside a Postgres container, from Community Applications |
 | [Behind a reverse proxy](Install-Reverse-Proxy) | TLS, `APP_PUBLIC_URL`, `TRUSTED_PROXIES`, and what breaks without them |
 | [Configuration reference](Install-Configuration) | Every environment variable, what it does and what happens if it is wrong |
 | [Backup and restore](Install-Backup-Restore) | What to back up, the encryption key, and restoring onto a new host |
@@ -66,6 +67,7 @@ Each page names the exact console, the exact checkboxes and the exact redirect U
 | [Google](Providers-Google) | Cloud project, OAuth client, scopes for mail and calendar, Pub/Sub for Gmail push, calendar watch channels and domain verification |
 | [Microsoft](Providers-Microsoft) | Azure app registration, redirect URIs, delegated permissions, tenant choice, Graph subscriptions |
 | [IMAP and SMTP](Providers-Imap-Smtp) | Plain mailboxes, IDLE, and the settings servers disagree about |
+| [JMAP](Providers-Jmap) | Stalwart, Fastmail and other JMAP servers: mail, calendars and contacts over one login, sending through the server, and push |
 | [CalDAV](Providers-Caldav) | Discovery, app passwords, and the servers that have been tested |
 | [CardDAV](Providers-Carddav) | Address books from Nextcloud and other servers: suggestions while writing, editing, and two-way sync |
 | [ICS feeds](Providers-Ics-Feeds) | Subscribing to a published calendar by URL, and why some addresses are refused |
@@ -84,6 +86,7 @@ or extending plMail rather than running it.
 | [The sync engine](Internals-Calendar-Sync-Engine) | The driver contract every provider implements, push channels, deduplication |
 | [AI assistance](Internals-Ai-Assist) | The optional model features: what is off by default, and why the vector design avoids pgvector |
 | [Event extraction](Internals-Event-Extraction) | How an invitation and how a sentence become a calendar entry |
+| [Folders and labels](Internals-Folders-And-Labels) | A folder is a place and a label a tag: the model, the folder actions on IMAP, and the steps still to come |
 | [JMAP](Internals-Jmap) | What is implemented, what is deliberately not, and the id spaces |
 | [Security model](Internals-Security-Model) | Encryption at rest, the secrets file, tokens, and what a public link can reach |
 
