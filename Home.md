@@ -36,7 +36,7 @@ mechanism behind it.
 | [Connected calendars](Features-Calendar-Sync) | Subscribing to Google, Microsoft and CalDAV calendars, two-way sync, ICS import, export and feed subscriptions, duplicate meetings |
 | [Sharing and booking](Features-Calendar-Sharing) | Share links and what each reveals, appointment pages, how a booking arrives |
 | [Contacts](Features-Contacts) | The address book: your own contacts and synced ones side by side, editing, duplicates and merging, vCard and CSV import and export |
-| [Files and integrations](Features-Integrations) | Attaching from and saving to Drive, Photos, OneDrive, Dropbox, Nextcloud, Immich and Paperless-ngx |
+| [Files and integrations](Features-Integrations) | Attaching from and saving to Drive, Photos, OneDrive, Dropbox, Nextcloud, OpenCloud, Immich and Paperless-ngx |
 | [Security](Features-Security) | Changing your password, two-factor authentication, recovery codes, remembered devices, app passwords, sessions |
 | [Encryption](Features-Encryption) | Your OpenPGP keys, the recovery phrase, known devices, importing and exporting keys, what a password reset does to them |
 | [Other clients](Features-Clients) | Connecting a JMAP client, per-app passwords, the PWA and browser notifications |
