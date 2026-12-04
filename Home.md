@@ -30,11 +30,13 @@ mechanism behind it.
 | [Account health](Features-Health) | What is broken and what fixes it, reconnecting an account without losing its mail, the two ways push breaks |
 | [Templates](Features-Templates) | Reusable messages, the folder tree that mirrors your accounts, variables for recipient, sender, signature and dates, inserting one while composing |
 | [Filters](Features-Filters) | Condition trees, actions, the plain-English restatement, applying a rule to mail that already arrived |
-| [Calendar](Features-Calendar) | The four views and the time grid, creating and editing events, recurrence, editing one occurrence, the docked pane |
+| [Workspaces](Features-Workspaces) | Arranging the panes: splits side by side and above and below, the pane menu, the keyboard, saved workspaces, the Layout menu and edit mode |
+| [Calendar](Features-Calendar) | The four views and the time grid, creating and editing events, recurrence, editing one occurrence, the calendar pane |
 | [Invitations and events from mail](Features-Calendar-Invitations) | RSVP, events extracted from invitations and from ordinary prose, proposals, Happening Soon |
 | [Reminders](Features-Calendar-Alerts) | Setting alerts, how they are delivered, what a fresh install needs before they arrive |
 | [Connected calendars](Features-Calendar-Sync) | Subscribing to Google, Microsoft and CalDAV calendars, two-way sync, ICS import, export and feed subscriptions, duplicate meetings |
 | [Sharing and booking](Features-Calendar-Sharing) | Share links and what each reveals, appointment pages, how a booking arrives |
+| [Tasks](Features-Tasks) | Your task lists beside the mail: My Day, steps, repeats, reminders, files, and two-way sync with a CalDAV server |
 | [Contacts](Features-Contacts) | The address book: your own contacts and synced ones side by side, editing, duplicates and merging, vCard and CSV import and export |
 | [Files and integrations](Features-Integrations) | Attaching from and saving to Drive, Photos, OneDrive, Dropbox, Nextcloud, OpenCloud, Immich, Paperless-ngx and WebDAV |
 | [Security](Features-Security) | Changing your password, two-factor authentication, recovery codes, remembered devices, app passwords, sessions |
@@ -50,7 +52,7 @@ mechanism behind it.
 | [Docker Compose](Install-Docker) | The supported path, start to finish |
 | [Platform notes](Install-Platforms) | Linux, Windows via WSL2, macOS, and NAS boxes |
 | [Unraid](Install-Unraid) | One plMail container beside a Postgres container, from Community Applications |
-| [Behind a reverse proxy](Install-Reverse-Proxy) | TLS, `APP_PUBLIC_URL`, `TRUSTED_PROXIES`, and what breaks without them |
+| [Behind a reverse proxy](Install-Reverse-Proxy) | TLS, `APP_PUBLIC_URL`, `TRUSTED_PROXIES`, and what breaks without them; the paths to let through an SSO gateway such as Pangolin or Authentik |
 | [Configuration reference](Install-Configuration) | Every environment variable, what it does and what happens if it is wrong |
 | [Backup and restore](Install-Backup-Restore) | What to back up, the encryption key, and restoring onto a new host |
 | [Configuration backup](Install-Config-Backup) | Carrying an install's settings and credentials to another one, as one encrypted file |
